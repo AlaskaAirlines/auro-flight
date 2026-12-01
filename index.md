@@ -1,6 +1,6 @@
 <!--
  THIS PAGE'S CONTENT SHOULD BE KEPT MINIMAL.
- ONLY ADD EXAMPLES THAT ARE TRULY NECESSARY FOR THE INDEX PAGE — THE BASIC EXAMPLE IS USUALLY ENOUGH.
+ ONLY ADD EXAMPLES THAT ARE TRULY NECESSARY FOR THE INDEX PAGE. THE BASIC EXAMPLE IS USUALLY ENOUGH.
  ALL OTHER EXAMPLES SHOULD GO IN THE API DOCUMENTATION.
 -->
 
@@ -8,7 +8,7 @@
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/description.md) -->
 <!-- The below content is automatically added from ./../docs/partials/description.md -->
-The `<auro-flight>` element encapsulates Alaska's flight result logic. A departure station and an arrival station are displayed in tandem with all sectors of the flight in an [auro-flightline](https://auro.alaskaair.com/components/auro/flightline) element.
+Shows one flight in a list of results, with the departure and arrival stations and times, and the flight's stops on a timeline drawn by an [auro-flightline](https://auro.alaskaair.com/components/auro/flightline) element.
 
 ## Dependencies
 
@@ -16,8 +16,7 @@ The `<auro-flight>` element has dependencies on the following additional Auro cu
 
 <pre class="language-html"><code class="language-html">└── @aurodesignsystem/auro-flightline
 |  ├── (internal dependency) @aurodesignsystem/auro-flight-segment
-​
-└── @aurodesignsystem/auro-flight
+&#10;└── @aurodesignsystem/auro-flight
 |  ├── (internal dependency) @aurodesignsystem/auro-flight-header
 |  ├── (internal dependency) @aurodesignsystem/auro-flight-main
 |  └── (external dependency) @aurodesignsystem/auro-datetime</code></pre>
@@ -25,18 +24,18 @@ The `<auro-flight>` element has dependencies on the following additional Auro cu
 See [documentation](https://auro.alaskaair.com/components/auro/flightline/api) for additional information regarding the `<auro-flight-segment>` API.
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Use Cases
+## Use cases
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/useCases.md) -->
 <!-- The below content is automatically added from ./../docs/partials/useCases.md -->
-The `<auro-flight>` element should be used in situations where users may:
+Use `<auro-flight>` when users need to:
 
 * list all the available data for a flight
 * list all stopovers or layovers for a flight
 * list connecting flights or other important information
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Example(s)
+## Examples
 
 ### Basic
 
