@@ -51,7 +51,7 @@
     "web components"
   ],
   "scripts": {
-    "build": "auro build",
+    "build": "auro build && npm run cem:check",
     "build:version": "node ./scripts/version.mjs",
     "cem:check": "auro cem-check --strict",
     "dev": "auro dev -w -s",
@@ -83,6 +83,7 @@
   "files": [
     "dist/**/*",
     "demo/**/*",
+    "custom-elements.json",
     "CHANGELOG.md",
     "README.md",
     "LICENSE",
