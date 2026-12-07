@@ -137,6 +137,7 @@ export class AuroFlight extends LitElement {
 
       /**
        * Sets the total travel time in minutes. A value of `161` shows as `2h 41m`.
+       * @type {number | `${number}`}
        */
       duration: { type: Number },
 
