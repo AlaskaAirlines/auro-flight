@@ -42,6 +42,43 @@ describe("auro-flight", () => {
     ).to.equal("8h 20m");
   });
 
+  // Frameworks that set properties (React 19, Vue `.prop`) pass a quoted
+  // value through as a string, bypassing the attribute converter, so both
+  // forms must behave the same when set directly on the property.
+  for (const duration of [161, "161"]) {
+    it(`renders the same duration for a ${typeof duration} duration set as a property`, async () => {
+      const reference = await fixture(html`
+        <auro-flight
+          flights='["AS 1436"]' duration="161"
+          departureTime="2022-05-04T00:30:00-07:00" departureStation="SEA"
+          arrivalTime="2022-05-04T11:55:00-04:00" arrivalStation="PVD">
+          <auro-flightline></auro-flightline>
+        </auro-flight>
+      `);
+      const el = await fixture(html`
+        <auro-flight
+          flights='["AS 1436"]' duration="500"
+          departureTime="2022-05-04T00:30:00-07:00" departureStation="SEA"
+          arrivalTime="2022-05-04T11:55:00-04:00" arrivalStation="PVD">
+          <auro-flightline></auro-flightline>
+        </auro-flight>
+      `);
+
+      el.duration = duration;
+      await el.updateComplete;
+
+      await expect(
+        el.shadowRoot
+          .querySelector("auro-flight-header")
+          .getAttribute("duration"),
+      ).to.equal("2h 41m");
+      const label = getAriaLabel(el);
+      await expect(label).to.include("2h 41m");
+      await expect(label).to.not.include("8h 20m");
+      await expect(label).to.equal(getAriaLabel(reference));
+    });
+  }
+
   it("passes empty string to header when duration is not set (no NaNh in visual)", async () => {
     const el = await fixture(html`
       <auro-flight
