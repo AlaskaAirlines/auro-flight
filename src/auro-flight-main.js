@@ -66,6 +66,10 @@ export class AuroFlightMain extends LitElement {
   }
 
   render() {
+    // Render auro-datetime only when a time is set. Without one, Lit would pass
+    // value="", which auro-datetime rejects with an "is not a valid ISO 8601
+    // string" console warning, and it shows nothing in either case. This
+    // happens when auro-flight renders before its times are set.
     const hasDepartureReroute =
       this.reroutedDepartureStation &&
       this.reroutedDepartureStation !== "undefined";
@@ -75,7 +79,11 @@ export class AuroFlightMain extends LitElement {
     return html`
         <div class="departure" aria-hidden="true" part="departureContainer">
           <time class="departureTime heading-md" part="departureTime">
-            <${this.datetimeTag} type="time" value="${this.departureTime}"></${this.datetimeTag}>
+            ${
+              this.departureTime
+                ? html`<${this.datetimeTag} type="time" value="${this.departureTime}"></${this.datetimeTag}>`
+                : html``
+            }
           </time>
           <span class="departureStation" part="departureStation">
             ${
@@ -93,7 +101,11 @@ export class AuroFlightMain extends LitElement {
         </div>
         <div class="arrival" aria-hidden="true" part="arrivalContainer">
           <time class="arrivalTime heading-md" part="arrivalTime">
-            <${this.datetimeTag} type="time" value="${this.arrivalTime}"></${this.datetimeTag}>
+            ${
+              this.arrivalTime
+                ? html`<${this.datetimeTag} type="time" value="${this.arrivalTime}"></${this.datetimeTag}>`
+                : html``
+            }
           </time>
           <span class="arrivalStation body-default" part="arrivalStation">
             ${
