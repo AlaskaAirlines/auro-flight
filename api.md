@@ -24,32 +24,32 @@ Shows one flight in a list of results, with its times, stations, stops, and dura
 
 ### Properties and attributes
 
-| Properties                | Attributes                    | Modifiers | Type                  | Default                                                | Description                                                                                                                                                                                                                                                                                              |
-| ------------------------- | ----------------------------- | --------- | --------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| arrivalStation            | arrivalstation                |           | string                |                                                        | Sets the airport code of the arrival station, such as `LAX`. Screen readers read each letter separately.                                                                                                                                                                                                 |
-| arrivalTime               | arrivaltime                   |           | string                |                                                        | Sets the arrival date and time in ISO 8601 format, such as `2022-04-13T12:30:00-04:00`. The day change label and the time read to screen readers use the date and time as written, without converting time zones.                                                                                        |
-| departureStation          | departurestation              |           | string                |                                                        | Sets the airport code of the departure station, such as `SEA`. Screen readers read each letter separately.                                                                                                                                                                                               |
-| departureTime             | departuretime                 |           | string                |                                                        | Sets the departure date and time in ISO 8601 format, such as `2022-04-13T12:30:00-04:00`. The day change label and the time read to screen readers use the date and time as written, without converting time zones.                                                                                      |
-| duration                  | duration                      |           | number \| `${number}` |                                                        | Sets the total travel time in minutes. A value of `161` shows as `2h 41m`.                                                                                                                                                                                                                               |
-| flights                   | flights                       |           | string[]              | `[]`                                                   | Sets the flight numbers to show, such as `["AS 1436"]`. Shows the number for one flight, or "Multiple flights" for more than one.                                                                                                                                                                        |
-| i18nArrival               | i18n-arrival                  |           | string                | `arrives {station} at {time}`                          | Sets the sentence read after the departure sentence, for the arrival station and time, when the flight isn't rerouted. Use `{station}` and `{time}` as placeholders.                                                                                                                                     |
-| i18nCanceled              | i18n-canceled                 |           | string                | `canceled`                                             | Sets the text added after a canceled stop, or after the nonstop text when the `<auro-flightline>` has the `canceled` attribute.                                                                                                                                                                          |
-| i18nDaysLater             | i18n-days-later               |           | string                | `{count} days later`                                   | Sets the text read when the flight arrives two or more days after it departs. Use `{count}` as the placeholder for the number of days.                                                                                                                                                                   |
-| i18nDeparture             | i18n-departure                |           | string                | `Departs from {station} at {time}`                     | Sets the sentence read for the departure station and time when the flight isn't rerouted. Use `{station}` and `{time}` as placeholders.                                                                                                                                                                  |
-| i18nLastLayover           | i18n-last-layover             |           | string                | `and with a layover in {station} for {duration}`       | Sets the text read for the last layover when it has a `duration`. Use `{station}` and `{duration}` as placeholders.                                                                                                                                                                                      |
-| i18nLastLayoverNoDuration | i18n-last-layover-no-duration |           | string                | `and with a layover in {station}`                      | Sets the text read for the last layover when it has no `duration`. Use `{station}` as the placeholder for the airport code.                                                                                                                                                                              |
-| i18nLastStopover          | i18n-last-stopover            |           | string                | `and with a stop in {station}`                         | Sets the text read for the last stopover. Use `{station}` as the placeholder for the stop's airport code.                                                                                                                                                                                                |
-| i18nLayover               | i18n-layover                  |           | string                | `with a layover in {station} for {duration}`           | Sets the text read for each layover that has a `duration`, except the last. Use `{station}` and `{duration}` as placeholders.                                                                                                                                                                            |
-| i18nLayoverNoDuration     | i18n-layover-no-duration      |           | string                | `with a layover in {station}`                          | Sets the text read for each layover without a `duration`, except the last. Use `{station}` as the placeholder for the airport code.                                                                                                                                                                      |
-| i18nNextDay               | i18n-next-day                 |           | string                | `next day`                                             | Sets the text read when the flight arrives one day after it departs.                                                                                                                                                                                                                                     |
-| i18nNonstop               | i18n-nonstop                  |           | string                | `nonstop`                                              | Sets the text read when the flight has no `stops`.                                                                                                                                                                                                                                                       |
-| i18nRerouteAnnouncement   | i18n-reroute-announcement     |           | string                | `Flight {origin} to {destination} has been re-routed.` | Sets the opening sentence read when a flight is rerouted. Use `{origin}` and `{destination}` as placeholders for the original stations.                                                                                                                                                                  |
-| i18nReroutedArrival       | i18n-rerouted-arrival         |           | string                | `and arrives {station} at {time}`                      | Sets the sentence read for the arrival of a rerouted flight. Use `{station}` and `{time}` as placeholders.                                                                                                                                                                                               |
-| i18nReroutedDeparture     | i18n-rerouted-departure       |           | string                | `The flight now departs from {station} at {time}`      | Sets the sentence read for the departure of a rerouted flight. Use `{station}` and `{time}` as placeholders.                                                                                                                                                                                             |
-| i18nStopover              | i18n-stopover                 |           | string                | `with a stop in {station}`                             | Sets the text read for each stopover except the last. Use `{station}` as the placeholder for the stop's airport code.                                                                                                                                                                                    |
-| reroutedArrivalStation    | reroutedarrivalstation        |           | string                |                                                        | Sets the airport code the flight now arrives at after a reroute, such as `AVP`. Shows the new code next to the original, which is struck through.                                                                                                                                                        |
-| reroutedDepartureStation  | rerouteddeparturestation      |           | string                |                                                        | Sets the airport code the flight now departs from after a reroute, such as `PDX`. Shows the new code next to the original, which is struck through.                                                                                                                                                      |
-| stops                     | stops                         |           | Object[]              |                                                        | Sets the stops that screen readers announce, as an array of objects with `isStopover`, `arrivalStation`, and optional `duration` and `canceled`. Stops appear on screen only when you also add an `<auro-flight-segment>` for each one. Set `isStopover` to `true` for a stop and `false` for a layover. |
+| Properties                | Attributes                    | Modifiers | Type                  | Default                                                | Category | Description                                                                                                                                                                                                                                                                                              |
+| ------------------------- | ----------------------------- | --------- | --------------------- | ------------------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| arrivalStation            | arrivalstation                |           | string                |                                                        | behavior | Sets the airport code of the arrival station, such as `LAX`. Screen readers read each letter separately.                                                                                                                                                                                                 |
+| arrivalTime               | arrivaltime                   |           | string                |                                                        | behavior | Sets the arrival date and time in ISO 8601 format, such as `2022-04-13T12:30:00-04:00`. The day change label and the time read to screen readers use the date and time as written, without converting time zones.                                                                                        |
+| departureStation          | departurestation              |           | string                |                                                        | behavior | Sets the airport code of the departure station, such as `SEA`. Screen readers read each letter separately.                                                                                                                                                                                               |
+| departureTime             | departuretime                 |           | string                |                                                        | behavior | Sets the departure date and time in ISO 8601 format, such as `2022-04-13T12:30:00-04:00`. The day change label and the time read to screen readers use the date and time as written, without converting time zones.                                                                                      |
+| duration                  | duration                      |           | number \| `${number}` |                                                        | behavior | Sets the total travel time in minutes. A value of `161` shows as `2h 41m`.                                                                                                                                                                                                                               |
+| flights                   | flights                       |           | string[]              | `[]`                                                   | behavior | Sets the flight numbers to show, such as `["AS 1436"]`. Shows the number for one flight, or "Multiple flights" for more than one.                                                                                                                                                                        |
+| reroutedArrivalStation    | reroutedarrivalstation        |           | string                |                                                        | behavior | Sets the airport code the flight now arrives at after a reroute, such as `AVP`. Shows the new code next to the original, which is struck through.                                                                                                                                                        |
+| reroutedDepartureStation  | rerouteddeparturestation      |           | string                |                                                        | behavior | Sets the airport code the flight now departs from after a reroute, such as `PDX`. Shows the new code next to the original, which is struck through.                                                                                                                                                      |
+| stops                     | stops                         |           | Object[]              |                                                        | behavior | Sets the stops that screen readers announce, as an array of objects with `isStopover`, `arrivalStation`, and optional `duration` and `canceled`. Stops appear on screen only when you also add an `<auro-flight-segment>` for each one. Set `isStopover` to `true` for a stop and `false` for a layover. |
+| i18nArrival               | i18n-arrival                  |           | string                | `arrives {station} at {time}`                          | a11y     | Sets the sentence read after the departure sentence, for the arrival station and time, when the flight isn't rerouted. Use `{station}` and `{time}` as placeholders.                                                                                                                                     |
+| i18nCanceled              | i18n-canceled                 |           | string                | `canceled`                                             | a11y     | Sets the text added after a canceled stop, or after the nonstop text when the `<auro-flightline>` has the `canceled` attribute.                                                                                                                                                                          |
+| i18nDaysLater             | i18n-days-later               |           | string                | `{count} days later`                                   | a11y     | Sets the text read when the flight arrives two or more days after it departs. Use `{count}` as the placeholder for the number of days.                                                                                                                                                                   |
+| i18nDeparture             | i18n-departure                |           | string                | `Departs from {station} at {time}`                     | a11y     | Sets the sentence read for the departure station and time when the flight isn't rerouted. Use `{station}` and `{time}` as placeholders.                                                                                                                                                                  |
+| i18nLastLayover           | i18n-last-layover             |           | string                | `and with a layover in {station} for {duration}`       | a11y     | Sets the text read for the last layover when it has a `duration`. Use `{station}` and `{duration}` as placeholders.                                                                                                                                                                                      |
+| i18nLastLayoverNoDuration | i18n-last-layover-no-duration |           | string                | `and with a layover in {station}`                      | a11y     | Sets the text read for the last layover when it has no `duration`. Use `{station}` as the placeholder for the airport code.                                                                                                                                                                              |
+| i18nLastStopover          | i18n-last-stopover            |           | string                | `and with a stop in {station}`                         | a11y     | Sets the text read for the last stopover. Use `{station}` as the placeholder for the stop's airport code.                                                                                                                                                                                                |
+| i18nLayover               | i18n-layover                  |           | string                | `with a layover in {station} for {duration}`           | a11y     | Sets the text read for each layover that has a `duration`, except the last. Use `{station}` and `{duration}` as placeholders.                                                                                                                                                                            |
+| i18nLayoverNoDuration     | i18n-layover-no-duration      |           | string                | `with a layover in {station}`                          | a11y     | Sets the text read for each layover without a `duration`, except the last. Use `{station}` as the placeholder for the airport code.                                                                                                                                                                      |
+| i18nNextDay               | i18n-next-day                 |           | string                | `next day`                                             | a11y     | Sets the text read when the flight arrives one day after it departs.                                                                                                                                                                                                                                     |
+| i18nNonstop               | i18n-nonstop                  |           | string                | `nonstop`                                              | a11y     | Sets the text read when the flight has no `stops`.                                                                                                                                                                                                                                                       |
+| i18nRerouteAnnouncement   | i18n-reroute-announcement     |           | string                | `Flight {origin} to {destination} has been re-routed.` | a11y     | Sets the opening sentence read when a flight is rerouted. Use `{origin}` and `{destination}` as placeholders for the original stations.                                                                                                                                                                  |
+| i18nReroutedArrival       | i18n-rerouted-arrival         |           | string                | `and arrives {station} at {time}`                      | a11y     | Sets the sentence read for the arrival of a rerouted flight. Use `{station}` and `{time}` as placeholders.                                                                                                                                                                                               |
+| i18nReroutedDeparture     | i18n-rerouted-departure       |           | string                | `The flight now departs from {station} at {time}`      | a11y     | Sets the sentence read for the departure of a rerouted flight. Use `{station}` and `{time}` as placeholders.                                                                                                                                                                                             |
+| i18nStopover              | i18n-stopover                 |           | string                | `with a stop in {station}`                             | a11y     | Sets the text read for each stopover except the last. Use `{station}` as the placeholder for the stop's airport code.                                                                                                                                                                                    |
 
 ### Methods
 
@@ -59,12 +59,12 @@ Shows one flight in a list of results, with its times, stations, stops, and dura
 
 ### Slots
 
-| Name            | Description                                                                                                                                                                                                                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| arrivalHeader   | Text shown above the arrival time, such as a scheduled time.                                                                                                                                                                                                                                    |
-| default         | The `<auro-flightline>` element that draws the timeline between the two stations. Add an `<auro-flight-segment>` inside it for each stop.                                                                                                                                                       |
-| departureHeader | Text shown above the departure time, such as a scheduled time.                                                                                                                                                                                                                                  |
-| footer          | Content shown below the flight, such as a government approval or operating carrier disclosure. Don't change the styles of this content, because DoT regulations set them. Screen readers read it after the flight summary, so hide any part that repeats the summary with `aria-hidden="true"`. |
+| Name            | Category | Description                                                                                                                                                                                                                                                                                     |
+| --------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| arrivalHeader   | ui       | Text shown above the arrival time, such as a scheduled time.                                                                                                                                                                                                                                    |
+| default         | ui       | The `<auro-flightline>` element that draws the timeline between the two stations. Add an `<auro-flight-segment>` inside it for each stop.                                                                                                                                                       |
+| departureHeader | ui       | Text shown above the departure time, such as a scheduled time.                                                                                                                                                                                                                                  |
+| footer          | ui       | Content shown below the flight, such as a government approval or operating carrier disclosure. Don't change the styles of this content, because DoT regulations set them. Screen readers read it after the flight summary, so hide any part that repeats the summary with `aria-hidden="true"`. |
 
 ### CSS shadow parts
 
@@ -89,6 +89,8 @@ Shows one flight in a list of results, with its times, stations, stops, and dura
 | --ds-auro-flight-station-text-color             | Color of the departure and arrival station codes.                          |
 | --ds-auro-flight-time-text-color                | Color of the departure and arrival times.                                  |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
@@ -98,12 +100,12 @@ The following example illustrates a basic flight component. It includes the use 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/basic.html) -->
 <!-- The below content is automatically added from ./../apiExamples/basic.html -->
 <auro-flight
-    flights='["AS 1436"]'
-    duration="161"
-    departureTime="2022-07-13T12:15:00-07:00"
-    departureStation="SEA"
-    arrivalTime="2022-07-13T14:56:00-07:00"
-    arrivalStation="LAX">
+  flights='["AS 1436"]'
+  duration="161"
+  departureTime="2022-07-13T12:15:00-07:00"
+  departureStation="SEA"
+  arrivalTime="2022-07-13T14:56:00-07:00"
+  arrivalStation="LAX">
 <auro-flightline></auro-flightline>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -112,7 +114,6 @@ The following example illustrates a basic flight component. It includes the use 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 1436"]'
   duration="161"
@@ -135,13 +136,13 @@ The following example illustrates additional data regarding departure reroute in
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/reroute2.html) -->
 <!-- The below content is automatically added from ./../apiExamples/reroute2.html -->
 <auro-flight
-    flights='["AS 8"]'
-    duration="330"
-    departureTime="2022-07-30T07:40:00-07:00"
-    departureStation="SEA"
-    arrivalTime="2022-07-30T16:40:00-04:00"
-    arrivalStation="EWR"
-    reroutedDepartureStation="PAE">
+  flights='["AS 8"]'
+  duration="330"
+  departureTime="2022-07-30T07:40:00-07:00"
+  departureStation="SEA"
+  arrivalTime="2022-07-30T16:40:00-04:00"
+  arrivalStation="EWR"
+  reroutedDepartureStation="PAE">
 <auro-flightline></auro-flightline>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -150,7 +151,6 @@ The following example illustrates additional data regarding departure reroute in
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/reroute2.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/reroute2.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 8"]'
   duration="330"
@@ -172,13 +172,13 @@ The following example illustrates additional data regarding arrival reroute info
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/reroute1.html) -->
 <!-- The below content is automatically added from ./../apiExamples/reroute1.html -->
 <auro-flight
-    flights='["AS 8"]'
-    duration="330"
-    departureTime="2022-07-30T07:40:00-07:00"
-    departureStation="SEA"
-    arrivalTime="2022-07-30T16:40:00-04:00"
-    arrivalStation="EWR"
-    reroutedArrivalStation="AVP">
+  flights='["AS 8"]'
+  duration="330"
+  departureTime="2022-07-30T07:40:00-07:00"
+  departureStation="SEA"
+  arrivalTime="2022-07-30T16:40:00-04:00"
+  arrivalStation="EWR"
+  reroutedArrivalStation="AVP">
 <auro-flightline></auro-flightline>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -187,7 +187,6 @@ The following example illustrates additional data regarding arrival reroute info
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/reroute1.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/reroute1.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 8"]'
   duration="330"
@@ -211,12 +210,12 @@ This example illustrates a mainline nonstop with a next day arrival or departure
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/next-day.html) -->
 <!-- The below content is automatically added from ./../apiExamples/next-day.html -->
 <auro-flight
-    flights='["AS 880"]'
-    duration="350"
-    departureTime="2022-05-31T21:55:00-10:00"
-    departureStation="KOA"
-    arrivalTime="2022-06-01T06:45:00-07:00"
-    arrivalStation="SEA">
+  flights='["AS 880"]'
+  duration="350"
+  departureTime="2022-05-31T21:55:00-10:00"
+  departureStation="KOA"
+  arrivalTime="2022-06-01T06:45:00-07:00"
+  arrivalStation="SEA">
 <auro-flightline></auro-flightline>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -225,7 +224,6 @@ This example illustrates a mainline nonstop with a next day arrival or departure
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/next-day.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/next-day.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 880"]'
   duration="350"
@@ -246,12 +244,12 @@ This example illustrates a mainline nonstop that arrives on the previous calenda
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/arrive-one-day-before.html) -->
 <!-- The below content is automatically added from ./../apiExamples/arrive-one-day-before.html -->
 <auro-flight
-    flights='["AS 880"]'
-    duration="570"
-    departureTime="2022-06-01T00:30:00+09:00"
-    departureStation="NRT"
-    arrivalTime="2022-05-31T18:00:00-07:00"
-    arrivalStation="SEA">
+  flights='["AS 880"]'
+  duration="570"
+  departureTime="2022-06-01T00:30:00+09:00"
+  departureStation="NRT"
+  arrivalTime="2022-05-31T18:00:00-07:00"
+  arrivalStation="SEA">
 <auro-flightline></auro-flightline>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -260,7 +258,6 @@ This example illustrates a mainline nonstop that arrives on the previous calenda
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/arrive-one-day-before.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/arrive-one-day-before.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 880"]'
   duration="570"
@@ -281,13 +278,13 @@ This example illustrates a one-stop `stopover` flight. Notice the additional inf
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/one-stop.html) -->
 <!-- The below content is automatically added from ./../apiExamples/one-stop.html -->
 <auro-flight
-    flights='["AS 374"]'
-    duration="120"
-    departureTime="2022-05-04T01:55:00-09:00"
-    departureStation="ANC"
-    arrivalTime="2022-05-04T03:55:00-09:00"
-    arrivalStation="ADK"
-    stops='[{ "isStopover": true, "arrivalStation": "CDB"}]'>
+  flights='["AS 374"]'
+  duration="120"
+  departureTime="2022-05-04T01:55:00-09:00"
+  departureStation="ANC"
+  arrivalTime="2022-05-04T03:55:00-09:00"
+  arrivalStation="ADK"
+  stops='[{ "isStopover": true, "arrivalStation": "CDB"}]'>
 <auro-flightline>
 <auro-flight-segment stopover iata="CDB"></auro-flight-segment>
 </auro-flightline>
@@ -298,7 +295,6 @@ This example illustrates a one-stop `stopover` flight. Notice the additional inf
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/one-stop.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/one-stop.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 374"]'
   duration="120"
@@ -322,15 +318,15 @@ The following example illustrates a mainline multi-stop `stopover` flight.
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/multi-stop.html) -->
 <!-- The below content is automatically added from ./../apiExamples/multi-stop.html -->
 <auro-flight
-    flights='["AS 65"]'
-    duration="353"
-    departureTime="2022-05-04T00:00:00-09:00"
-    departureStation="KTN"
-    arrivalTime="2022-05-04T05:53:00-09:00"
-    arrivalStation="ANC"    
-    stops='[{ "isStopover": true, "arrivalStation": "WRG"}, 
-      { "isStopover": true, "arrivalStation": "PSG"}, 
-      { "isStopover": true, "arrivalStation": "JNU"}]'>
+  flights='["AS 65"]'
+  duration="353"
+  departureTime="2022-05-04T00:00:00-09:00"
+  departureStation="KTN"
+  arrivalTime="2022-05-04T05:53:00-09:00"
+  arrivalStation="ANC"    
+  stops='[{ "isStopover": true, "arrivalStation": "WRG"}, 
+    { "isStopover": true, "arrivalStation": "PSG"}, 
+    { "isStopover": true, "arrivalStation": "JNU"}]'>
 <auro-flightline>
 <auro-flight-segment stopover iata="WRG"></auro-flight-segment>
 <auro-flight-segment stopover iata="PSG"></auro-flight-segment>
@@ -343,7 +339,6 @@ The following example illustrates a mainline multi-stop `stopover` flight.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/multi-stop.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/multi-stop.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 65"]'
   duration="353"
@@ -371,21 +366,21 @@ The following example illustrates a connection between two flights, with a layov
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/connection.html) -->
 <!-- The below content is automatically added from ./../apiExamples/connection.html -->
 <auro-flight
-    flights='["AS 161", "AA 2269"]'
-    duration="704"
-    departureTime="2022-07-21T00:55:00-08:00"
-    departureStation="ANC"
-    arrivalTime="2022-07-21T16:39:00-04:00"
-    arrivalStation="BOS"
-    stops='[{ "isStopover": false, "arrivalStation": "ORD", "duration":"3h 10m" }]'>
+  flights='["AS 161", "AA 2269"]'
+  duration="704"
+  departureTime="2022-07-21T00:55:00-08:00"
+  departureStation="ANC"
+  arrivalTime="2022-07-21T16:39:00-04:00"
+  arrivalStation="BOS"
+  stops='[{ "isStopover": false, "arrivalStation": "ORD", "duration":"3h 10m" }]'>
 <auro-flightline>
 <auro-flight-segment iata="ORD" duration="3h 10m"></auro-flight-segment>
 </auro-flightline>
 <span slot="footer">
 <auro-icon category="logos" name="tail-AS" style="width: 24px"></auro-icon>
-      AS161 is subject to government approval <br aria-hidden="true"/>
+    AS161 is subject to government approval <br aria-hidden="true"/>
 <auro-icon category="logos" name="tail-AA" style="width: 24px"></auro-icon>
-      AA2269 is operated by American Airlines
+    AA2269 is operated by American Airlines
 </span>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -394,7 +389,6 @@ The following example illustrates a connection between two flights, with a layov
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/connection.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/connection.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 161", "AA 2269"]'
   duration="704"
@@ -428,18 +422,18 @@ This slot doesn't hide its content from screen readers, so use `aria-hidden="tru
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/footer-slot.html) -->
 <!-- The below content is automatically added from ./../apiExamples/footer-slot.html -->
 <auro-flight
-    flights='["EK 772"]'
-    duration="465"
-    departureTime="2022-05-04T07:50:00+04:00"
-    departureStation="DXB"
-    arrivalTime="2022-05-04T13:35:00+02:00"
-    arrivalStation="CPT">
+  flights='["EK 772"]'
+  duration="465"
+  departureTime="2022-05-04T07:50:00+04:00"
+  departureStation="DXB"
+  arrivalTime="2022-05-04T13:35:00+02:00"
+  arrivalStation="CPT">
 <auro-flightline></auro-flightline>
 <span slot="footer">
 <auro-icon category="logos" name="tail-EK" style="width: 24px"></auro-icon>
-      EK 772 is subject to government approval <br  aria-hidden="true"/>
+    EK 772 is subject to government approval <br  aria-hidden="true"/>
 <auro-icon category="logos" name="tail-EK" style="width: 24px"></auro-icon>
-      EK 772 is operated by Emirates
+    EK 772 is operated by Emirates
 </span>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -448,7 +442,6 @@ This slot doesn't hide its content from screen readers, so use `aria-hidden="tru
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/footer-slot.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/footer-slot.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["EK 772"]'
   duration="465"
@@ -472,12 +465,12 @@ In this example, the `footer` slot is used to alert the customer that a First Cl
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/footer-slot2.html) -->
 <!-- The below content is automatically added from ./../apiExamples/footer-slot2.html -->
 <auro-flight
-    flights='["AS 73"]'
-    duration="100"
-    departureTime="2022-05-03T22:45:00-09:00"
-    departureStation="JNU"
-    arrivalTime="2022-05-04T00:25:00-09:00"
-    arrivalStation="CDV">
+  flights='["AS 73"]'
+  duration="100"
+  departureTime="2022-05-03T22:45:00-09:00"
+  departureStation="JNU"
+  arrivalTime="2022-05-04T00:25:00-09:00"
+  arrivalStation="CDV">
 <auro-flightline>
 </auro-flightline>
 <span slot="footer">First Class Upgrade available</span>
@@ -488,7 +481,6 @@ In this example, the `footer` slot is used to alert the customer that a First Cl
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/footer-slot2.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/footer-slot2.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 73"]'
   duration="100"
@@ -511,14 +503,14 @@ The following example illustrates the use of the optional departure and arrival 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/header-slot.html) -->
 <!-- The below content is automatically added from ./../apiExamples/header-slot.html -->
 <auro-flight
-    flights='["AS 8"]'
-    duration="330"
-    departureTime="2022-07-30T07:40:00-07:00"
-    departureStation="SEA"
-    arrivalTime="2022-07-30T16:40:00-04:00"
-    arrivalStation="EWR"
-    reroutedDepartureStation="PDX"
-    reroutedArrivalStation="AVP">
+  flights='["AS 8"]'
+  duration="330"
+  departureTime="2022-07-30T07:40:00-07:00"
+  departureStation="SEA"
+  arrivalTime="2022-07-30T16:40:00-04:00"
+  arrivalStation="EWR"
+  reroutedDepartureStation="PDX"
+  reroutedArrivalStation="AVP">
 <auro-flightline></auro-flightline>
 <span slot="departureHeader">Scheduled <auro-datetime type="time" value="2022-07-30T07:20:00-07:00"></auro-datetime></span>
 <span slot="arrivalHeader">Scheduled <auro-datetime type="time" value="2022-07-30T17:48:00-04:00"></auro-datetime></span>
@@ -529,7 +521,6 @@ The following example illustrates the use of the optional departure and arrival 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/header-slot.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/header-slot.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-flight
   flights='["AS 8"]'
   duration="330"
@@ -560,21 +551,21 @@ The flight number prefix ("Flight", "Multiple flights") and the duration (such a
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/i18n.html) -->
 <!-- The below content is automatically added from ./../apiExamples/i18n.html -->
 <!--
-    The i18n-* attributes localize the screen reader summary text.
-    Values are sentence templates. Use {station}, {time}, {duration}, {count}, {origin}, and {destination} as placeholders.
-    Only set the attributes that differ from English; unset attributes use the English default.
-    The screen reader label is built from your i18n-* values, so you don't need a separate summary attribute.
-  -->
+  The i18n-* attributes localize the screen reader summary text.
+  Values are sentence templates. Use {station}, {time}, {duration}, {count}, {origin}, and {destination} as placeholders.
+  Only set the attributes that differ from English; unset attributes use the English default.
+  The screen reader label is built from your i18n-* values, so you don't need a separate summary attribute.
+-->
 <auro-flight
-    flights='["AS 1436"]'
-    duration="161"
-    departureTime="2022-07-13T12:15:00-07:00"
-    departureStation="SEA"
-    arrivalTime="2022-07-13T14:56:00-07:00"
-    arrivalStation="LAX"
-    i18n-departure="Sale de {station} a las {time}"
-    i18n-arrival="llega a {station} a las {time}"
-    i18n-nonstop="sin escalas">
+  flights='["AS 1436"]'
+  duration="161"
+  departureTime="2022-07-13T12:15:00-07:00"
+  departureStation="SEA"
+  arrivalTime="2022-07-13T14:56:00-07:00"
+  arrivalStation="LAX"
+  i18n-departure="Sale de {station} a las {time}"
+  i18n-arrival="llega a {station} a las {time}"
+  i18n-nonstop="sin escalas">
 <auro-flightline></auro-flightline>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -583,7 +574,6 @@ The flight number prefix ("Flight", "Multiple flights") and the duration (such a
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/i18n.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/i18n.html -->
-
 <pre class="language-html"><code class="language-html">&lt;!--
   The i18n-* attributes localize the screen reader summary text.
   Values are sentence templates. Use {station}, {time}, {duration}, {count}, {origin}, and {destination} as placeholders.
@@ -632,18 +622,18 @@ The screen reader label for the listing is built from the `i18n-*` values you se
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/aria-label.html) -->
 <!-- The below content is automatically added from ./../apiExamples/aria-label.html -->
 <!--
-    aria-label overrides the entire computed screen reader announcement.
-    Use this when you need full control over the card entry announcement,
-    for example when i18n-* attributes are insufficient for your language's grammar.
-  -->
+  aria-label overrides the entire computed screen reader announcement.
+  Use this when you need full control over the card entry announcement,
+  for example when i18n-* attributes are insufficient for your language's grammar.
+-->
 <auro-flight
-    flights='["AS 1436"]'
-    duration="161"
-    departureTime="2022-07-13T12:15:00-07:00"
-    departureStation="SEA"
-    arrivalTime="2022-07-13T14:56:00-07:00"
-    arrivalStation="LAX"
-    aria-label="Flight AS 1436, Seattle to Los Angeles, departs 12:15 PM, arrives 2:56 PM, 2 hours 41 minutes, nonstop">
+  flights='["AS 1436"]'
+  duration="161"
+  departureTime="2022-07-13T12:15:00-07:00"
+  departureStation="SEA"
+  arrivalTime="2022-07-13T14:56:00-07:00"
+  arrivalStation="LAX"
+  aria-label="Flight AS 1436, Seattle to Los Angeles, departs 12:15 PM, arrives 2:56 PM, 2 hours 41 minutes, nonstop">
 <auro-flightline></auro-flightline>
 </auro-flight>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -652,7 +642,6 @@ The screen reader label for the listing is built from the `i18n-*` values you se
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/aria-label.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/aria-label.html -->
-
 <pre class="language-html"><code class="language-html">&lt;!--
   aria-label overrides the entire computed screen reader announcement.
   Use this when you need full control over the card entry announcement,
@@ -678,7 +667,6 @@ Restyle the component by changing the values of the following tokens.
 <!-- Remove section if component does not have any component specific tokens -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
 <pre class="language-scss"><code class="language-scss">@use "@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska" as v;
 &#10;:host {
   --ds-auro-flight-footer-text-color: var(--ds-basic-color-texticon-muted, #{v.$ds-basic-color-texticon-muted});
@@ -688,4 +676,5 @@ Restyle the component by changing the values of the following tokens.
   --ds-auro-flight-station-text-color: var(--ds-basic-color-texticon-muted, #{v.$ds-basic-color-texticon-muted});
   --ds-auro-flight-time-text-color: var(--ds-basic-color-texticon-default, #{v.$ds-basic-color-texticon-default});
 }</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:END -->
