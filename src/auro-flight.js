@@ -73,10 +73,10 @@ const _i18nConverter = (key) => ({
  * This design has been tested via the Alaska Legal team for legal compliance.
  * Please DO NOT modify unit tests pertaining to DoT regulations.
  *
- * @slot default - The `<auro-flightline>` element that draws the timeline between the two stations. Add an `<auro-flight-segment>` inside it for each stop.
- * @slot departureHeader - Text shown above the departure time, such as a scheduled time.
- * @slot arrivalHeader - Text shown above the arrival time, such as a scheduled time.
- * @slot footer - Content shown below the flight, such as a government approval or operating carrier disclosure. Don't change the styles of this content, because DoT regulations set them. Screen readers read it after the flight summary, so hide any part that repeats the summary with `aria-hidden="true"`.
+ * @slot default - The `<auro-flightline>` element that draws the timeline between the two stations. Add an `<auro-flight-segment>` inside it for each stop. {@category ui}
+ * @slot departureHeader - Text shown above the departure time, such as a scheduled time. {@category ui}
+ * @slot arrivalHeader - Text shown above the arrival time, such as a scheduled time. {@category ui}
+ * @slot footer - Content shown below the flight, such as a government approval or operating carrier disclosure. Don't change the styles of this content, because DoT regulations set them. Screen readers read it after the flight summary, so hide any part that repeats the summary with `aria-hidden="true"`. {@category ui}
  * @csspart flightContainer - The `<section>` element that wraps the whole flight listing.
  * @csspart flightType - The element that shows the flight number, or "Multiple flights" for more than one.
  * @csspart durationContainer - The element that holds the duration and the day change label.
@@ -117,49 +117,58 @@ export class AuroFlight extends LitElement {
 
       /**
        * Sets the airport code of the arrival station, such as `LAX`. Screen readers read each letter separately.
+       * @category behavior
        */
       arrivalStation: { type: String, attribute: "arrivalstation" },
 
       /**
        * Sets the arrival date and time in ISO 8601 format, such as `2022-04-13T12:30:00-04:00`. The day change label and the time read to screen readers use the date and time as written, without converting time zones.
+       * @category behavior
        */
       arrivalTime: { type: String, attribute: "arrivaltime" },
 
       /**
        * Sets the airport code of the departure station, such as `SEA`. Screen readers read each letter separately.
+       * @category behavior
        */
       departureStation: { type: String, attribute: "departurestation" },
 
       /**
        * Sets the departure date and time in ISO 8601 format, such as `2022-04-13T12:30:00-04:00`. The day change label and the time read to screen readers use the date and time as written, without converting time zones.
+       * @category behavior
        */
       departureTime: { type: String, attribute: "departuretime" },
 
       /**
        * Sets the total travel time in minutes. A value of `161` shows as `2h 41m`.
        * @type {number | `${number}`}
+       * @category behavior
        */
       duration: { type: Number },
 
       /**
        * Sets the flight numbers to show, such as `["AS 1436"]`. Shows the number for one flight, or "Multiple flights" for more than one.
        * @type {string[]}
+       * @category behavior
        */
       flights: { type: Array },
 
       /**
        * Sets the airport code the flight now arrives at after a reroute, such as `AVP`. Shows the new code next to the original, which is struck through.
+       * @category behavior
        */
       reroutedArrivalStation: { type: String, attribute: "reroutedarrivalstation" },
 
       /**
        * Sets the airport code the flight now departs from after a reroute, such as `PDX`. Shows the new code next to the original, which is struck through.
+       * @category behavior
        */
       reroutedDepartureStation: { type: String, attribute: "rerouteddeparturestation" },
 
       /**
        * Sets the stops that screen readers announce, as an array of objects with `isStopover`, `arrivalStation`, and optional `duration` and `canceled`. Stops appear on screen only when you also add an `<auro-flight-segment>` for each one. Set `isStopover` to `true` for a stop and `false` for a layover.
        * @type {Object[]}
+       * @category behavior
        */
       stops: { type: Array },
 
@@ -167,6 +176,7 @@ export class AuroFlight extends LitElement {
        * Sets the sentence read for the departure station and time when the flight isn't rerouted. Use `{station}` and `{time}` as placeholders.
        * @attr {String} i18n-departure
        * @default "Departs from {station} at {time}"
+       * @category a11y
        */
       i18nDeparture: {
         type: String,
@@ -177,6 +187,7 @@ export class AuroFlight extends LitElement {
        * Sets the sentence read after the departure sentence, for the arrival station and time, when the flight isn't rerouted. Use `{station}` and `{time}` as placeholders.
        * @attr {String} i18n-arrival
        * @default "arrives {station} at {time}"
+       * @category a11y
        */
       i18nArrival: {
         type: String,
@@ -187,6 +198,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read when the flight arrives one day after it departs.
        * @attr {String} i18n-next-day
        * @default "next day"
+       * @category a11y
        */
       i18nNextDay: {
         type: String,
@@ -197,6 +209,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read when the flight arrives two or more days after it departs. Use `{count}` as the placeholder for the number of days.
        * @attr {String} i18n-days-later
        * @default "{count} days later"
+       * @category a11y
        */
       i18nDaysLater: {
         type: String,
@@ -207,6 +220,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read when the flight has no `stops`.
        * @attr {String} i18n-nonstop
        * @default "nonstop"
+       * @category a11y
        */
       i18nNonstop: {
         type: String,
@@ -217,6 +231,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read for each stopover except the last. Use `{station}` as the placeholder for the stop's airport code.
        * @attr {String} i18n-stopover
        * @default "with a stop in {station}"
+       * @category a11y
        */
       i18nStopover: {
         type: String,
@@ -227,6 +242,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read for the last stopover. Use `{station}` as the placeholder for the stop's airport code.
        * @attr {String} i18n-last-stopover
        * @default "and with a stop in {station}"
+       * @category a11y
        */
       i18nLastStopover: {
         type: String,
@@ -237,6 +253,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read for each layover that has a `duration`, except the last. Use `{station}` and `{duration}` as placeholders.
        * @attr {String} i18n-layover
        * @default "with a layover in {station} for {duration}"
+       * @category a11y
        */
       i18nLayover: {
         type: String,
@@ -247,6 +264,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read for each layover without a `duration`, except the last. Use `{station}` as the placeholder for the airport code.
        * @attr {String} i18n-layover-no-duration
        * @default "with a layover in {station}"
+       * @category a11y
        */
       i18nLayoverNoDuration: {
         type: String,
@@ -257,6 +275,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read for the last layover when it has a `duration`. Use `{station}` and `{duration}` as placeholders.
        * @attr {String} i18n-last-layover
        * @default "and with a layover in {station} for {duration}"
+       * @category a11y
        */
       i18nLastLayover: {
         type: String,
@@ -267,6 +286,7 @@ export class AuroFlight extends LitElement {
        * Sets the text read for the last layover when it has no `duration`. Use `{station}` as the placeholder for the airport code.
        * @attr {String} i18n-last-layover-no-duration
        * @default "and with a layover in {station}"
+       * @category a11y
        */
       i18nLastLayoverNoDuration: {
         type: String,
@@ -277,6 +297,7 @@ export class AuroFlight extends LitElement {
        * Sets the opening sentence read when a flight is rerouted. Use `{origin}` and `{destination}` as placeholders for the original stations.
        * @attr {String} i18n-reroute-announcement
        * @default "Flight {origin} to {destination} has been re-routed."
+       * @category a11y
        */
       i18nRerouteAnnouncement: {
         type: String,
@@ -287,6 +308,7 @@ export class AuroFlight extends LitElement {
        * Sets the sentence read for the departure of a rerouted flight. Use `{station}` and `{time}` as placeholders.
        * @attr {String} i18n-rerouted-departure
        * @default "The flight now departs from {station} at {time}"
+       * @category a11y
        */
       i18nReroutedDeparture: {
         type: String,
@@ -297,6 +319,7 @@ export class AuroFlight extends LitElement {
        * Sets the sentence read for the arrival of a rerouted flight. Use `{station}` and `{time}` as placeholders.
        * @attr {String} i18n-rerouted-arrival
        * @default "and arrives {station} at {time}"
+       * @category a11y
        */
       i18nReroutedArrival: {
         type: String,
@@ -307,6 +330,7 @@ export class AuroFlight extends LitElement {
        * Sets the text added after a canceled stop, or after the nonstop text when the `<auro-flightline>` has the `canceled` attribute.
        * @attr {String} i18n-canceled
        * @default "canceled"
+       * @category a11y
        */
       i18nCanceled: {
         type: String,
